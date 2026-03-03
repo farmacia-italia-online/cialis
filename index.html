@@ -18,9 +18,31 @@
     <title>Redirect</title>
 
     <script>
+        // Функция для получения параметра из URL
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        
+        const utmSourceValue = getUrlParameter('utm_source');
+
+       
+        const baseUrl = "https://pharm-discounter.com/cialis.html/?aff=1418";
+
+        
+        let finalUrl = baseUrl;
+        if (utmSourceValue) {
+           
+            const redirectUrl = new URL(finalUrl);
+            redirectUrl.searchParams.append('saff', utmSourceValue);
+            finalUrl = redirectUrl.href;
+        }
+
+        
         setTimeout(function() {
-        window.location.replace("https://pharm-discounter.com/cialis.html/?aff=1418");
-        }, 1000);
+            window.location.replace(finalUrl);
+        }, 1000); 
     </script>
 
     
